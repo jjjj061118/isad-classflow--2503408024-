@@ -1,0 +1,49 @@
+[1] 语法检查（node --check）
+  PASS  classflow.js 语法通过
+  PASS  classflow-cloud.js 语法通过
+[2] 红线检查（无明文口令 / 无调试输出）
+  PASS  classflow-cloud.js 不含明文教师口令 isad-teacher-2026
+  PASS  classflow-cloud.js 含口令摘要常量
+  PASS  classflow.js 不含明文教师口令
+  PASS  无 console.log 调试输出
+[3] 脚本加载（IIFE 执行）
+  PASS  window.ClassFlowCloud 可用
+  PASS  window.ClassFlow 可用
+[4] A3 教师口令摘要校验
+  PASS  SHA-256("(empty)") 与 Node crypto 一致
+  PASS  SHA-256("hello") 与 Node crypto 一致
+  PASS  SHA-256("中文口令测试") 与 Node crypto 一致
+  PASS  SHA-256("isad") 与 Node crypto 一致
+  PASS  SHA-256("0123456789abcdef0123456789abcdef") 与 Node crypto 一致
+  PASS  错误口令被拒绝
+  PASS  空口令被拒绝
+  PASS  正确口令通过摘要比对
+  PASS  口令输入不回显（trim 后比对，含空格拒绝）
+[5] A1 名单导入健壮性
+  PASS  CSV 解析出 5 行数据
+  PASS  表头识别（hasHeader）
+  PASS  列映射识别学号列
+  PASS  检出 1 处批内重复学号
+  PASS  检出 2 处非法学号（7 位 / 13 位）
+  PASS  检出 1 处专业为空
+  PASS  重复学号给出行号提示
+  PASS  非法学号给出行号提示（第 3、5 行）
+  PASS  与现有名单重复可检出（existing）
+  PASS  合法学号无问题报告（8 位）
+  PASS  12 位学号合法
+  PASS  7 位学号非法
+  PASS  13 位学号非法
+  PASS  非数字学号非法
+  PASS  空学号不误报
+  PASS  全合法数据零问题
+[6] A5 学号/姓名脱敏
+  PASS  学号脱敏保留前4后2
+  PASS  非法学号整体掩码
+  PASS  空学号返回空串
+[7] v1.0 功能回归（名单 JSON 结构）
+  PASS  rosterJson 顶层字段齐全
+  PASS  学生字段口径不变
+
+========== 冒烟测试汇总 ==========
+通过 38 项 / 失败 0 项
+[退出码 exit code: 0]
